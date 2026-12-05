@@ -1,0 +1,79 @@
+{
+    "risk_distribution": {
+        "report_type": "Customer Churn Risk Distribution",
+        "timestamp": "2026-12-04 16:31:12",
+        "total_customers": 100,
+        "risk_breakdown": {
+            "HIGH": 0,
+            "MEDIUM": 32,
+            "LOW": 68
+        },
+        "risk_percentages": {
+            "HIGH": 0.0,
+            "MEDIUM": 32.0,
+            "LOW": 68.0
+        },
+        "high_and_medium_risk_customers": 32
+    },
+    "segment_analysis": {
+        "report_type": "Customer Segment Analysis",
+        "segments": {
+            "Contract": {
+                "Month-to-month": {
+                    "customer_count": 58,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.3814
+                },
+                "Two year": {
+                    "customer_count": 26,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.065
+                },
+                "One year": {
+                    "customer_count": 16,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.1222
+                }
+            },
+            "InternetService": {
+                "DSL": {
+                    "customer_count": 26,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.153
+                },
+                "No": {
+                    "customer_count": 23,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.0783
+                },
+                "Fiber optic": {
+                    "customer_count": 51,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.392
+                }
+            },
+            "PaymentMethod": {
+                "Electronic check": {
+                    "customer_count": 31,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.4605
+                },
+                "Bank transfer (automatic)": {
+                    "customer_count": 28,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.1812
+                },
+                "Mailed check": {
+                    "customer_count": 18,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.1834
+                },
+                "Credit card (automatic)": {
+                    "customer_count": 23,
+                    "high_risk_count": 0,
+                    "average_churn_probability": 0.1356
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Churn Prediction System - Documentation</title>
+<style>
+@page { size: A4; margin: 2cm; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #333;
+    max-width: 1000px;
+    margin: auto;
+}
+h1 {
+    color: #2c3e50;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+h2 {
+    color: #34495e;
+    border-bottom: 2px solid #95a5a6;
+    padding-bottom: 5px;
+    margin-top: 25px;
+}
+h3 { color: #2874a6; margin-top: 20px; }
+code {
+    background: #f4f4f4;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+}
+pre {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    overflow-x: auto;
+    font-size: 9pt;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+    font-size: 10pt;
+}
+th, td {
+    border: 1px solid #dee2e6;
+    padding: 9px;
+    text-align: left;
+}
+th { background: #3498db; color: white; }
+tr:nth-child(even) { background: #f8f9fa; }
+li { margin-bottom: 5px; }
+hr {
+    border: none;
+    border-top: 2px solid #ecf0f1;
+    margin: 30px 0;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Customer Churn Prediction System</h1>
+<h2>Comprehensive Project Documentation</h2>
+
+<hr>
+
+<h2>Table of Contents</h2>
+<ol>
+<li>Project Overview</li>
+<li>Dataset Information</li>
+<li>System Architecture</li>
+<li>Technology Stack</li>
+<li>Machine Learning Pipeline</li>
+<li>Model Training and Evaluation</li>
+<li>Multi-Agent AI System</li>
+<li>Web Application</li>
+<li>Customer Churn Analysis</li>
+<li>Project File Structure</li>
+<li>System Workflow</li>
+<li>Model Performance</li>
+<li>Future Enhancements</li>
+<li>Installation and Execution</li>
+<li>Conclusion</li>
+</ol>
+
+<hr>
+
+<h2>1. Project Overview</h2>
+
+<h3>Purpose</h3>
+<p>
+The Customer Churn Prediction System is a machine learning application designed to estimate whether a telecommunications customer is likely to leave a company.
+It analyzes customer information, predicts churn probability, identifies potential risk factors, and generates customer retention recommendations.
+</p>
+
+<h3>Problem Statement</h3>
+<p>
+Customer churn is an important business problem. When customers leave a company, the business may lose revenue and need to spend additional resources attracting new customers.
+Traditional approaches may identify customers only after they have decided to leave.
+This project uses machine learning to help identify customers who may be at risk earlier.
+</p>
+
+<h3>Key Objectives</h3>
+<ul>
+<li>Predict whether a customer is likely to churn.</li>
+<li>Estimate the probability of customer churn.</li>
+<li>Identify customer characteristics associated with churn risk.</li>
+<li>Generate customer retention recommendations.</li>
+<li>Analyze customer groups and churn patterns.</li>
+<li>Provide an interactive application for exploring predictions and analytics.</li>
+</ul>
+
+<hr>
+
+<h2>2. Dataset Information</h2>
+
+<h3>Dataset Source</h3>
+<p><strong>Dataset:</strong> IBM Telco Customer Churn Dataset</p>
+
+<ul>
+<li><strong>Total Records:</strong> 7,043 customers</li>
+<li><strong>Original Columns:</strong> 21</li>
+<li><strong>Target Variable:</strong> Churn</li>
+<li><strong>Processed Features:</strong> 45</li>
+</ul>
+
+<h3>Target Variable</h3>
+<p>The target column is <code>Churn</code>:</p>
+<ul>
+<li><strong>No (0):</strong> The customer stayed with the company.</li>
+<li><strong>Yes (1):</strong> The customer left the company.</li>
+</ul>
+
+<h3>Original Target Distribution</h3>
+<table>
+<thead><tr><th>Churn Status</th><th>Customers</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr><td>No</td><td>5,174</td><td>73.46%</td></tr>
+<tr><td>Yes</td><td>1,869</td><td>26.54%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>7,043</strong></td><td><strong>100%</strong></td></tr>
+</tbody>
+</table>
+
+<h3>Dataset Features</h3>
+<p>The dataset contains customer information such as:</p>
+<ul>
+<li>Gender, senior citizen status, partner, and dependents.</li>
+<li>Customer tenure.</li>
+<li>Phone and internet services.</li>
+<li>Online security and technical support.</li>
+<li>Streaming services.</li>
+<li>Contract type.</li>
+<li>Paperless billing.</li>
+<li>Payment method.</li>
+<li>Monthly charges and total charges.</li>
+</ul>
+
+<p>
+The <code>customerID</code> column is an identifier and is excluded from the model input features.
+</p>
+
+<hr>
+
+<h2>3. System Architecture</h2>
+
+<h3>Three-Tier Architecture</h3>
+
+<pre>
++------------------------------------------+
+|       PRESENTATION LAYER                 |
+|       Streamlit Web Application          |
+|  - Customer Analysis                     |
+|  - Customer Risk Information              |
+|  - Analytics and Visualizations           |
++------------------------------------------+
+                    |
+                    v
++------------------------------------------+
+|       BUSINESS LOGIC LAYER                |
+|       Four-Agent System                   |
+|  - ML Prediction Agent                    |
+|  - Reasoning and Decision Agent           |
+|  - Retention Action Agent                 |
+|  - Reporting and Analytics Agent          |
++------------------------------------------+
+                    |
+                    v
++------------------------------------------+
+|       DATA AND MODEL LAYER                |
+|  - Processed Customer Data                |
+|  - Trained Machine Learning Models        |
+|  - Preprocessing Pipeline                 |
+|  - Generated Reports                      |
++------------------------------------------+
+</pre>
+
+<p>
+The architecture separates the user interface, prediction and decision logic, and data/model components.
+</p>
+
+<hr>
+
+<h2>4. Technology Stack</h2>
+
+<h3>Programming Language</h3>
+<ul><li><strong>Python 3.11.7</strong> - Main programming language.</li></ul>
+
+<h3>Machine Learning and Data Processing</h3>
+<ul>
+<li><strong>scikit-learn:</strong> Classification algorithms and preprocessing.</li>
+<li><strong>pandas:</strong> Data loading and manipulation.</li>
+<li><strong>NumPy:</strong> Numerical operations.</li>
+</ul>
+
+<h3>Visualization</h3>
+<ul>
+<li><strong>matplotlib:</strong> Charts and visualizations.</li>
+<li><strong>seaborn:</strong> Statistical visualizations.</li>
+</ul>
+
+<h3>Web Application</h3>
+<ul><li><strong>Streamlit:</strong> Interactive web application framework.</li></ul>
+
+<h3>Model Storage</h3>
+<ul><li><strong>pickle:</strong> Saves trained models and preprocessing information.</li></ul>
+
+<hr>
+
+<h2>5. Machine Learning Pipeline</h2>
+
+<h3>Stage 1: Data Exploration and Preprocessing</h3>
+<p><strong>File:</strong> <code>1_data_exploration_preprocessing.py</code></p>
+
+<h4>What It Does</h4>
+<ol>
+<li>Loads the Telco Customer Churn dataset.</li>
+<li>Examines the dataset structure and missing values.</li>
+<li>Converts <code>TotalCharges</code> into numeric format.</li>
+<li>Handles 11 blank values in <code>TotalCharges</code>.</li>
+<li>Removes <code>customerID</code> from the input features.</li>
+<li>Encodes the target variable as 0 and 1.</li>
+<li>Separates training and testing data using an 80/20 stratified split.</li>
+<li>Prepares numerical and categorical features.</li>
+<li>Creates 45 processed features.</li>
+<li>Saves the processed data.</li>
+</ol>
+
+<h3>Data Preprocessing Methods</h3>
+
+<p><strong>Numerical Features:</strong></p>
+<ul>
+<li>SimpleImputer using the median.</li>
+<li>StandardScaler for standardization.</li>
+</ul>
+
+<p><strong>Categorical Features:</strong></p>
+<ul>
+<li>SimpleImputer using the most frequent value.</li>
+<li>OneHotEncoder to convert categories into numerical columns.</li>
+</ul>
+
+<p><strong>ColumnTransformer:</strong> Combines the numerical and categorical preprocessing steps.</p>
+
+<p>
+The preprocessing pipeline is fitted using training data only and then applied to the testing data to help prevent data leakage.
+</p>
+
+<h4>Output</h4>
+<ul><li><code>processed_data.pkl</code> - Stores processed data and preprocessing information.</li></ul>
+
+<hr>
+
+<h2>6. Model Training and Evaluation</h2>
+
+<p><strong>File:</strong> <code>2_model_training_evaluation.py</code></p>
+
+<h3>Data Split</h3>
+<table>
+<thead><tr><th>Dataset</th><th>Records</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr><td>Training</td><td>5,634</td><td>80%</td></tr>
+<tr><td>Testing</td><td>1,409</td><td>20%</td></tr>
+</tbody>
+</table>
+
+<h3>Algorithms Used</h3>
+
+<h4>1. Logistic Regression</h4>
+<p>
+Logistic Regression is a supervised classification algorithm that estimates the probability of a customer belonging to a particular class.
+In this project, it estimates whether a customer will stay or churn.
+</p>
+
+<h4>2. Support Vector Machine (SVM)</h4>
+<p>
+Support Vector Machine is a supervised classification algorithm that identifies a decision boundary between different classes.
+The project uses an RBF kernel, enables probability estimation, and applies balanced class weights.
+</p>
+
+<h3>Evaluation Metrics</h3>
+<ul>
+<li><strong>Accuracy:</strong> Percentage of all predictions that are correct.</li>
+<li><strong>Precision:</strong> Percentage of predicted churn customers who actually churned.</li>
+<li><strong>Recall:</strong> Percentage of actual churn customers correctly identified.</li>
+<li><strong>F1-score:</strong> Combines precision and recall.</li>
+<li><strong>ROC-AUC:</strong> Measures the model's ability to distinguish between the two classes.</li>
+<li><strong>Confusion Matrix:</strong> Shows correct and incorrect predictions for each class.</li>
+</ul>
+
+<h3>Model Comparison</h3>
+<table>
+<thead>
+<tr><th>Metric</th><th>Logistic Regression</th><th>SVM</th></tr>
+</thead>
+<tbody>
+<tr><td>Accuracy</td><td>73.81%</td><td>74.38%</td></tr>
+<tr><td>Precision</td><td>50.43%</td><td>51.15%</td></tr>
+<tr><td>Recall</td><td>78.34%</td><td>77.27%</td></tr>
+<tr><td>F1-score</td><td>61.36%</td><td>61.55%</td></tr>
+<tr><td>ROC-AUC</td><td>84.15%</td><td>82.11%</td></tr>
+</tbody>
+</table>
+
+<h3>Model Selection</h3>
+<p>
+SVM was selected as the main model because it achieved the slightly higher F1-score of 61.55%, compared with 61.36% for Logistic Regression.
+Logistic Regression achieved higher recall and ROC-AUC, so the models have different strengths.
+</p>
+
+<h4>Output Files</h4>
+<ul>
+<li><code>trained_models.pkl</code> - Stores trained models and related preprocessing information.</li>
+<li><code>model_comparison_results.csv</code> - Stores model comparison metrics.</li>
+<li><code>2_model_evaluation.png</code> - Model evaluation visualization.</li>
+</ul>
+
+<hr>
+
+<h2>7. Multi-Agent AI System</h2>
+
+<p><strong>File:</strong> <code>3_agent_system.py</code></p>
+
+<p>
+The multi-agent system organizes prediction, analysis, recommendations, and reporting into four specialized components.
+</p>
+
+<h3>Agent 1: ML Prediction Agent</h3>
+<p><strong>Role:</strong> Predicts customer churn risk.</p>
+<ul>
+<li>Receives customer information.</li>
+<li>Uses the preprocessing pipeline.</li>
+<li>Passes processed data to the trained model.</li>
+<li>Produces a churn prediction and probability estimate.</li>
+<li>Assigns a risk category.</li>
+</ul>
+
+<h3>Agent 2: Reasoning and Decision Agent</h3>
+<p><strong>Role:</strong> Analyzes predictions and identifies possible risk factors.</p>
+<ul>
+<li>Examines the prediction results.</li>
+<li>Analyzes customer characteristics.</li>
+<li>Identifies potential churn-related factors.</li>
+<li>Determines the recommended priority.</li>
+</ul>
+
+<h3>Agent 3: Retention Action Agent</h3>
+<p><strong>Role:</strong> Generates customer retention recommendations.</p>
+<ul>
+<li>Receives decisions from Agent 2.</li>
+<li>Creates suggested retention actions.</li>
+<li>Organizes recommendations based on customer risk.</li>
+<li>Records suggested actions in output files.</li>
+</ul>
+
+<p>
+The system generates recommendations; it does not independently contact customers or apply real offers.
+</p>
+
+<h3>Agent 4: Reporting and Analytics Agent</h3>
+<p><strong>Role:</strong> Generates customer analytics and reports.</p>
+<ul>
+<li>Analyzes predictions.</li>
+<li>Summarizes customer risk categories.</li>
+<li>Examines churn patterns across customer groups.</li>
+<li>Generates CSV and JSON reports.</li>
+</ul>
+
+<hr>
+
+<h2>8. Web Application</h2>
+
+<p><strong>File:</strong> <code>app.py</code></p>
+
+<p>
+The project includes a Streamlit application that allows users to interact with the customer churn prediction system.
+</p>
+
+<h3>Customer Analysis</h3>
+<ul>
+<li>Allows customer information to be analyzed.</li>
+<li>Displays predicted churn probability.</li>
+<li>Shows the assigned risk category.</li>
+<li>Displays potential risk factors.</li>
+<li>Provides retention recommendations.</li>
+</ul>
+
+<h3>Risk Analysis</h3>
+<ul>
+<li>Examines customers according to their predicted risk levels.</li>
+<li>Displays customer information and prediction results.</li>
+<li>Helps identify customers who may need further attention.</li>
+</ul>
+
+<h3>Analytics</h3>
+<ul>
+<li>Summarizes predictions across the dataset.</li>
+<li>Displays customer risk distribution.</li>
+<li>Analyzes patterns across customer groups.</li>
+<li>Provides generated analytics and visualizations.</li>
+</ul>
+
+<h3>Visualizations</h3>
+<p>
+The application includes a visualizations section for exploring generated charts and customer churn patterns.
+</p>
+
+<hr>
+
+<h2>9. Customer Churn Analysis</h2>
+
+<p>
+The system analyzes customer groups to understand patterns in predicted churn probability.
+</p>
+
+<h3>Observed Group Patterns</h3>
+
+<table>
+<thead><tr><th>Customer Group</th><th>Average Predicted Churn Probability</th></tr></thead>
+<tbody>
+<tr><td>Month-to-month contracts</td><td>41.86%</td></tr>
+<tr><td>One-year contracts</td><td>9.60%</td></tr>
+<tr><td>Two-year contracts</td><td>6.88%</td></tr>
+<tr><td>Fiber optic internet</td><td>40.15%</td></tr>
+<tr><td>DSL internet</td><td>21.29%</td></tr>
+<tr><td>No internet service</td><td>7.96%</td></tr>
+<tr><td>Electronic check payment</td><td>43.10%</td></tr>
+</tbody>
+</table>
+
+<p>
+These figures represent average model-predicted probabilities for the analyzed customer groups. They are not actual churn percentages and do not establish that a particular customer characteristic causes churn.
+</p>
+
+<h3>Risk Distribution</h3>
+<table>
+<thead><tr><th>Risk Category</th><th>Customers</th><th>Percentage</th></tr></thead>
+<tbody>
+<tr><td>High</td><td>32</td><td>0.45%</td></tr>
+<tr><td>Medium</td><td>2,316</td><td>32.88%</td></tr>
+<tr><td>Low</td><td>4,695</td><td>66.66%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>7,043</strong></td><td><strong>100%</strong></td></tr>
+</tbody>
+</table>
+
+<hr>
+
+<h2>10. Project File Structure</h2>
+
+<h3>Core Python Files</h3>
+<pre>
+1_data_exploration_preprocessing.py
+    Data exploration and preprocessing
+
+2_model_training_evaluation.py
+    Model training and evaluation
+
+3_agent_system.py
+    Four-agent prediction and reporting system
+
+4_main_application.py
+    Interactive command-line application
+
+5_advanced_visualizations.py
+    Generates additional visualizations
+
+app.py
+    Streamlit web application
+
+RUN_ALL.py
+    Runs the complete project pipeline
+
+SETUP_CHECK.py
+    Checks project setup and dependencies
+</pre>
+
+<h3>Important Documentation Files</h3>
+<pre>
+README.md
+QUICK_START.md
+PROJECT_SUMMARY.md
+EXECUTION_GUIDE.md
+PROJECT_DOCUMENTATION.md
+TRAINING_DETAILS_REPORT.md
+PROJECT_DOCUMENTATION.html
+</pre>
+
+<h3>Generated Output Files</h3>
+<pre>
+processed_data.pkl
+trained_models.pkl
+model_comparison_results.csv
+
+1_data_exploration.png
+2_model_evaluation.png
+visualization_1_data_overview.png
+visualization_2_correlation_analysis.png
+visualization_3_predictive_insights.png
+
+agent_predictions.csv
+agent_decisions.csv
+agent_actions.csv
+analytics_reports.json
+
+full_predictions.csv
+full_decisions.csv
+full_actions.csv
+full_analytics_reports.json
+</pre>
+
+<hr>
+
+<h2>11. System Workflow</h2>
+
+<h3>Step 1: Run the Complete Pipeline</h3>
+<pre>
+RUN_ALL.py
+     |
+     v
+Stage 1: Data exploration and preprocessing
+     |
+     v
+Stage 2: Model training and evaluation
+     |
+     v
+Stage 3: Multi-agent system demonstration
+     |
+     v
+Stage 4: Advanced visualization generation
+</pre>
+
+<h3>Step 2: Run the Interactive Application</h3>
+<pre>
+4_main_application.py
+     |
+     v
+Select an operation:
+1. Process Single Customer
+2. Process Multiple Customers
+3. Find High-Risk Customers
+4. Find Medium-Risk Customers
+5. Generate Full System Analytics
+6. Exit
+</pre>
+
+<h3>Step 3: Run the Web Application</h3>
+<pre>
+python -m streamlit run app.py
+     |
+     v
+Streamlit starts the local web application
+     |
+     v
+User explores customer predictions and analytics
+</pre>
+
+<hr>
+
+<h2>12. Model Performance</h2>
+
+<h3>Selected Model: Support Vector Machine</h3>
+
+<p><strong>Performance Metrics:</strong></p>
+<ul>
+<li><strong>Accuracy:</strong> 74.38%</li>
+<li><strong>Precision:</strong> 51.15%</li>
+<li><strong>Recall:</strong> 77.27%</li>
+<li><strong>F1-score:</strong> 61.55%</li>
+<li><strong>ROC-AUC:</strong> 82.11%</li>
+</ul>
+
+<h3>SVM Confusion Matrix</h3>
+<pre>
+                 Predicted
+                 No       Yes
+
+Actual No        759      276
+Actual Yes        85      289
+</pre>
+
+<h3>Interpretation</h3>
+<ul>
+<li><strong>True Negatives (759):</strong> Customers who stayed and were correctly predicted to stay.</li>
+<li><strong>False Positives (276):</strong> Customers predicted to churn who actually stayed.</li>
+<li><strong>False Negatives (85):</strong> Customers who churned but were predicted to stay.</li>
+<li><strong>True Positives (289):</strong> Customers who churned and were correctly predicted to churn.</li>
+</ul>
+
+<p>
+The model identifies a substantial portion of customers who churned, as reflected by its recall. However, its precision and accuracy show that predictions are not perfect and should be treated as estimates rather than certainty.
+</p>
+
+<hr>
+
+<h2>13. Future Enhancements</h2>
+
+<ol>
+<li><strong>Model Improvement:</strong> Experiment with additional algorithms and hyperparameter tuning.</li>
+<li><strong>Customer History:</strong> Include historical customer behavior where available.</li>
+<li><strong>Retention Strategies:</strong> Develop more detailed recommendations for different customer groups.</li>
+<li><strong>Model Monitoring:</strong> Track model performance as new customer data becomes available.</li>
+<li><strong>Dashboard Improvements:</strong> Add further interactive reports and filters.</li>
+<li><strong>Business Integration:</strong> Explore integration with customer relationship management systems.</li>
+</ol>
+
+<hr>
+
+<h2>14. Installation and Execution</h2>
+
+<h3>System Requirements</h3>
+<ul>
+<li>Windows, macOS, or Linux.</li>
+<li>Python 3.8 or higher.</li>
+<li>Recommended: 4 GB RAM or more.</li>
+<li>Project dataset and source files.</li>
+</ul>
+
+<h3>Dependencies</h3>
+<pre>
+pandas==2.0.3
+numpy==1.24.3
+matplotlib==3.7.2
+seaborn==0.12.2
+scikit-learn==1.3.0
+streamlit
+</pre>
+
+<h3>Run the Complete Pipeline</h3>
+<pre>
+python RUN_ALL.py
+</pre>
+
+<h3>Run the Command-Line Application</h3>
+<pre>
+python 4_main_application.py
+</pre>
+
+<h3>Run the Streamlit Dashboard</h3>
+<pre>
+python -m streamlit run app.py
+</pre>
+
+<hr>
+
+<h2>15. Conclusion</h2>
+
+<p>
+The Customer Churn Prediction System demonstrates how machine learning can help telecommunications companies estimate the likelihood of customers leaving their services.
+</p>
+
+<p>The project combines:</p>
+<ul>
+<li><strong>Data Processing:</strong> Cleaning, encoding, and preparing customer information.</li>
+<li><strong>Machine Learning:</strong> Logistic Regression and Support Vector Machine classification.</li>
+<li><strong>Model Evaluation:</strong> Comparison using accuracy, precision, recall, F1-score, and ROC-AUC.</li>
+<li><strong>Multi-Agent Architecture:</strong> Prediction, reasoning, retention recommendations, and reporting.</li>
+<li><strong>Web Application:</strong> Interactive customer analysis and visualizations.</li>
+</ul>
+
+<p>
+The completed system provides an end-to-end machine learning workflow, from customer data preparation to churn prediction, evaluation, and interactive analysis.
+</p>
+
+<hr>
+
+<p><strong>End of Documentation</strong></p>
+<p><strong>Project:</strong> Customer Churn Prediction System</p>
+<p><strong>Dataset:</strong> IBM Telco Customer Churn Dataset</p>
+<p><strong>Algorithms:</strong> Logistic Regression and Support Vector Machine</p>
+<p><strong>Selected Model:</strong> Support Vector Machine</p>
+<p><strong>Architecture:</strong> Four-Agent AI System</p>
+<p><strong>Python:</strong> 3.11.7</p>
+
+</body>
+</html>
